@@ -1,0 +1,335 @@
+:root{
+  --bg:#0b0b10;
+  --accent:#ff3b5c;
+  --accent2:#ffb3c0;
+  --text:#f6f7fb;
+  --muted:#c5c8d4;
+  --line:rgba(255,255,255,.12);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:"Poppins",sans-serif;
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(11,11,16,.35), rgba(11,11,16,.55)),
+    url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat fixed;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.navbar{
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(1120px, calc(100% - 32px));
+  height:74px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  background:rgba(20, 20, 28, .72);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:999px;
+  box-shadow:0 12px 35px rgba(0,0,0,.28);
+  z-index:1000;
+}
+
+.brand{
+  font-size:1.35rem;
+  font-weight:800;
+  color:var(--accent);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:26px;
+}
+
+.nav-link{
+  position:relative;
+  font-size:.95rem;
+  font-weight:600;
+  color:#edf0f7;
+  transition:.25s ease;
+  padding:10px 0;
+}
+
+.nav-link::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:3px;
+  width:0;
+  height:2px;
+  background:var(--accent);
+  transition:.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active{
+  color:var(--accent);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after{
+  width:100%;
+}
+
+.hero{
+  min-height:100vh;
+  padding:120px 50px 50px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 16% 24%, rgba(255,255,255,.14), transparent 18%),
+    radial-gradient(circle at 80% 78%, rgba(255,59,92,.18), transparent 22%),
+    linear-gradient(180deg, rgba(10,10,14,.16), rgba(10,10,14,.32));
+  backdrop-filter: blur(2px);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:min(1240px, 100%);
+  overflow:visible;
+}
+
+.hero-heading{
+  max-width:760px;
+  margin-bottom:26px;
+}
+
+.eyebrow{
+  color:var(--accent2);
+  font-size:.95rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.title{
+  font-size:4rem;
+  line-height:1;
+  font-weight:800;
+  letter-spacing:-.05em;
+  margin-bottom:14px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px;
+  align-items:stretch;
+  overflow:visible;
+}
+
+.game-card{
+  position:relative;
+  min-height:620px;
+  border-radius:28px;
+  overflow:visible;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.08);
+  box-shadow:0 20px 60px rgba(0,0,0,.20);
+  backdrop-filter:blur(18px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:24px;
+}
+
+.card-text{
+  position:relative;
+  z-index:3;
+}
+
+.tag{
+  display:inline-flex;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.14);
+  font-size:.82rem;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.game-card h2{
+  font-size:2.1rem;
+  line-height:1.05;
+  margin-bottom:12px;
+}
+
+.card-visual{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  min-height:420px;
+  overflow:visible;
+}
+
+.main-visual{
+  position:absolute;
+  bottom:-34px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:420px;
+  object-fit:contain;
+  filter:drop-shadow(0 22px 28px rgba(0,0,0,.35));
+  z-index:2;
+}
+
+.fx{
+  position:absolute;
+  width:92px;
+  height:92px;
+  object-fit:contain;
+  z-index:1;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.25));
+}
+
+.fx-1{
+  top:54px;
+  right:-18px;
+  transform:rotate(18deg);
+}
+
+.fx-2{
+  bottom:34px;
+  left:-18px;
+  transform:rotate(-12deg);
+}
+
+.valorant{
+  background:linear-gradient(180deg, rgba(255,59,92,.22), rgba(10,10,14,.18)), rgba(255,255,255,.08);
+}
+
+.valorant .main-visual{
+  max-width:470px;
+  bottom:-22px;
+}
+
+.minecraft{
+  background:linear-gradient(180deg, rgba(90,200,90,.18), rgba(10,10,14,.18)), rgba(255,255,255,.08);
+}
+
+.minecraft .main-visual{
+  max-width:340px;
+  bottom:-10px;
+}
+
+.mobile-legends{
+  background:linear-gradient(180deg, rgba(255,190,80,.18), rgba(10,10,14,.18)), rgba(255,255,255,.08);
+}
+
+.mobile-legends .main-visual{
+  max-width:380px;
+  bottom:-12px;
+}
+
+.dummy-section{
+  height:0;
+}
+
+.footer{
+  padding:24px 50px 34px;
+  text-align:center;
+  color:#e6e8f0;
+  font-weight:600;
+  position:relative;
+  z-index:2;
+}
+
+@media (max-width:1100px){
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .game-card{
+    min-height:520px;
+  }
+
+  .fx-1{
+    right:8px;
+  }
+
+  .fx-2{
+    left:8px;
+  }
+}
+
+@media (max-width:768px){
+  .navbar{
+    top:10px;
+    height:66px;
+    border-radius:24px;
+    padding:0 18px;
+  }
+
+  .brand{
+    font-size:1.08rem;
+  }
+
+  .nav-links{
+    gap:12px;
+    font-size:.82rem;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+
+  .nav-links::-webkit-scrollbar{
+    display:none;
+  }
+
+  .hero{
+    padding:100px 16px 24px;
+  }
+
+  .title{
+    font-size:2.75rem;
+  }
+
+  .game-card{
+    min-height:470px;
+    padding:20px;
+  }
+
+  .game-card h2{
+    font-size:1.8rem;
+  }
+
+  .main-visual{
+    max-width:320px;
+  }
+
+  .footer{
+    padding:18px 16px 24px;
+  }
+}
